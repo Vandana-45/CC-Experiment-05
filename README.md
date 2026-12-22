@@ -95,8 +95,6 @@ Run the following commands in PowerShell from the experiment's root directory.
 
 ### Step 1: Build the Docker images
 
-Build the catalog backend and frontend images:
-
 ```powershell
 docker build -t catalog:v1 ./backend
 docker build -t frontend:v1 ./frontend
@@ -112,8 +110,6 @@ kind load docker-image catalog:v1 frontend:v1
 ```
 
 ### Step 3: Deploy the microservices
-
-Apply the Kubernetes manifest and inspect the created resources:
 
 ```powershell
 kubectl apply -f deployment.yaml
@@ -153,8 +149,6 @@ The `served_by` value in the backend response identifies the Pod that handled th
 
 ### Step 6: Test resource scheduling
 
-Apply the resource test manifest:
-
 ```powershell
 kubectl apply -f resource-test.yaml
 kubectl get pods
@@ -165,12 +159,10 @@ The test Pod requests 100 CPU cores and 100 GiB of memory. These deliberately hi
 
 ### Step 7: Clean up
 
-Delete the test Pod and the Kind cluster when the experiment is finished:
-
 ```powershell
 kubectl delete -f resource-test.yaml
 kind delete cluster
-``
+```
 
 ## Kubernetes Resource Management
 
